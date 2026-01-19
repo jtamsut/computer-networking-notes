@@ -22,14 +22,14 @@ How do the layers and protocols that run on each layer communicate with each oth
   \<figcaption\>Subsequent layers on the Internet encapsulate the layers above it.\</figcaption\>  
 \</figure\>
 
-Layers receive messages from the layer above it. Once a message is received by a given layer, a layer specific header is appended to that message. For example, the transport layer receives a message (M) from the application layer and appends a header (TLH) to the message it receives. This creates a **segment** which is an application layer message with a transport layer header appended to it. We say a segment **encapsulates** the application layer message. 
+Layers receive messages from the layer above it. Once a message is received by a given layer, a layer specific header is appended to that message. For example, the transport layer receives a message (M) from the application layer and appends a header (TLH) to the message it receives. This creates a **segment** which is an application layer message with a transport layer header appended to it. We say a segment **encapsulates** the application layer message.
 
 If we move down a layer then we see that the network layer appends its own header (HN) to a segment thus creating a **datagram**. The HN includes information about the source and destination addresses of the end hosts.
 
-At each layer the message is a combination of two parts: 
+At each layer the message is a combination of two parts:
 
-1. the payload, which is the message from the layer above 
-2. the new appended header information. 
+1. the payload, which is the message from the layer above
+2. the new appended header information.
 
 At the receiving end this process is reversed with headers being stripped off at each layer which is called **de-encapsulation**.
 
@@ -37,14 +37,69 @@ Routers and layer 2 switches do not implement all the layers of the protocol sta
 
 ## The Transport and Application Layers
 
-The transport layer is responsible for end-to-end communication between hosts. TCP and UDP are transport layer protocols.
+- the transport layer is responsible for end-to-end communication between hosts. TCP and UDP are transport layer protocols.
+- **multiplexing** is the process by which data is sent from multiple processes and travels over the network. This is done by the sender of a message.
+- **demultiplexing** is when a receiver takes a message and routes it to the correct socket
+- How is it decided where a packet goes?
+    - **connectionless** all packets with the same destination port go to the same socket, no matter who sent them
+    - with **connection-orientated** muxing each connection gets its own socket, even if they share the same destination port
+- **serialization** is the process by which a data structure is converted into a "flat format" such as a stream of bytes or a string so it can be easily stored, transmitted over a network or reconstructed at a later time
+- UDP is connectionless and TCP is connection-orientated
 
 ### TCP
 
-* TCP offers:  
-  * guaranteed delivery of the application layer messages  
-  * flow-control  
-  * congestion-control so that the sender slow its transmission rate when it perceives the network to be congested  
-* UDP offers:  
-  * Connectionless, best-effort service to the applications that are running in the layer above without reliability, flow or congestion control guarantees  
-* At the transport layer, we refer to the packet of information as a **segment**
+- TCP offers:  
+  - guaranteed delivery of the application layer messages  
+  - flow-control  
+  - congestion-control so that the sender slow its transmission rate when it perceives the network to be congested  
+- UDP offers:  
+  - Connectionless, best-effort service to the applications that are running in the layer above without reliability, flow or congestion control guarantees  
+- At the transport layer, we refer to the packet of information as a **segment**
+
+---
+
+What Happens You Type “wikipedia.org” Into a Browser?
+First the domain name needs to be resolved to an IP address by DNS
+Web browsers are responsible for making DNS queries
+A DNS query is made using UDP typically
+The browser uses the HTTP(S) protocol to create a message
+The request is the
+Intradomain Routing
+As Relationships and Intradomain Routing
+Router Design and Algorithms
+Software Designed Networking
+Internet Security
+Video Streaming
+Content Delivery Networks and Overlay Networks
+—
+
+
+Say I were to go to a browser and type in "wikipedia.org". What happens?
+
+First we need to make a DNS query. 
+
+IPv6 is 128-bits.
+
+What is a DNS query look like?
+
+There is a C standard library function for making DNS calls. Its called `getaddrinfo`.
+
+## DNS Queries
+
+The browers makes DNS calls
+
+1. Application Layer (Layer 7): DNS, HTTP, SMTP, Bittorent, Skype, 1000s more 
+
+2. Transport Layer (4): TCP/UDP
+
+With TLS you are opening a socket, the you do a bunch of stuff in user space to have communication over that socket be secure. 
+
+The Application Layer is responsible for making the application layer request and implementing the Application Layer Protocol. 
+
+What is a UDP Header?
+Glossary 
+Router
+Switch
+NIC
+MAC Address
+
