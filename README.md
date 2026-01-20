@@ -35,7 +35,7 @@ At the receiving end this process is reversed with headers being stripped off at
 
 Routers and layer 2 switches do not implement all the layers of the protocol stack. Routers implement layers 1-3 and layer 2 switches just implement layers 1 and 2. End-hosts implement all five layers while the intermediate hosts do not. This is an intentional design choice known as the **end-to-end principle**. This keeps the core of the Internet simple while pushing complexity to edges.
 
-## The Transport and Application Layers
+## The Transport and Application Layers (Layers 4 & 5)
 
 - the transport layer is responsible for end-to-end communication between hosts. TCP and UDP are transport layer protocols.
 - **multiplexing** is the process by which data is sent from multiple processes and travels over the network. This is done by the sender of a message.
@@ -46,7 +46,7 @@ Routers and layer 2 switches do not implement all the layers of the protocol sta
 - **serialization** is the process by which a data structure is converted into a "flat format" such as a stream of bytes or a string so it can be easily stored, transmitted over a network or reconstructed at a later time
 - UDP is connectionless and TCP is connection-orientated
 
-### TCP
+### TCP/UDP
 
 - TCP offers:  
   - guaranteed delivery of the application layer messages  
@@ -56,21 +56,39 @@ Routers and layer 2 switches do not implement all the layers of the protocol sta
   - Connectionless, best-effort service to the applications that are running in the layer above without reliability, flow or congestion control guarantees  
 - At the transport layer, we refer to the packet of information as a **segment**
 
+## Data Link Layer (Layer 2)
+
+### Spanning Tree Protocol
+
+- Layer 2 is the data link layer where devices communicate via MAC addresses
+- a layer 2 topology is a network of switches (or bridges) connected by physical links
+- switches forward Ethernet frames based on MAC addresses 
+- unlike routers, switches don't decrement TTL of a packet or make routing decisions based on IP $\rightarrow$ they simply learn which MAC addresses are reachable through which ports and forward frames accordingly
+- a **broadcast frame** is an Ethernet frame sent 
+
+
 ---
 
-What Happens You Type “wikipedia.org” Into a Browser?
-First the domain name needs to be resolved to an IP address by DNS
-Web browsers are responsible for making DNS queries
+# What Happens You Type “wikipedia.org” Into a Browser?
+1. First the domain name needs to be resolved to an IP address by DNS
+2. Web browsers are responsible for making DNS queries
 A DNS query is made using UDP typically
 The browser uses the HTTP(S) protocol to create a message
 The request is the
-Intradomain Routing
-As Relationships and Intradomain Routing
-Router Design and Algorithms
-Software Designed Networking
-Internet Security
-Video Streaming
-Content Delivery Networks and Overlay Networks
+
+# Intradomain Routing
+
+# As Relationships and Intradomain Routing
+
+# Router Design and Algorithms
+
+# Software Designed Networking
+
+# Internet Security
+
+# Video Streaming
+
+# Content Delivery Networks and Overlay Networks
 —
 
 
